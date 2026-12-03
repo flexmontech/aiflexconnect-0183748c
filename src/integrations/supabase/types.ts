@@ -22,6 +22,7 @@ export type Database = {
           id: string
           resume_path: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
