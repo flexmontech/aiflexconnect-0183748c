@@ -1,15 +1,25 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useServerFn } from '@tanstack/react-start';
 import { joinCommunity } from '@/lib/community.functions';
 import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, MapPin, Menu, Search, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { categories, opportunities, platforms, lessons } from '@/lib/sample-content';
+import { categories, opportunities, platforms } from '@/lib/sample-content';
 import { DirectoryDialog, type DirectoryTab } from '@/components/DirectoryDialog';
 import { LiveNews } from '@/components/LiveNews';
 import { LeadInsights } from '@/components/LeadInsights';
-import { demoInformation, lessonSections } from '@/lib/demo-content';
+import { demoInformation } from '@/lib/demo-content';
+
+const learnTopics = ['Education', 'Tips', 'Research'] as const;
+const learnBoxes = [
+  { topic: 'Education', title: 'RLHF & rubric basics', text: 'Platforms score answers on accuracy, instruction-following and tone. Learn the rubric before you rate anything.' },
+  { topic: 'Education', title: 'Specialist pathways', text: 'Move from basic annotation into higher-paying expert evaluation in STEM, law, coding or creative writing.' },
+  { topic: 'Tips', title: 'Pass the assessment', text: 'Follow the project guidelines over your own preference. Read every instruction twice and justify each rating.' },
+  { topic: 'Tips', title: 'Work 2–3 platforms', text: 'Projects pause without warning. Stay active on two or three platforms and track contractor income for tax.' },
+  { topic: 'Research', title: 'Human vs synthetic feedback', text: 'AI-generated feedback is cheaper, but human judgment still wins on nuance, safety and complex reasoning.' },
+  { topic: 'Research', title: '2026 evaluation benchmarks', text: 'Reasoning models are now tested on hard real-world edge cases — exactly where skilled human raters add value.' },
+];
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -69,6 +79,7 @@ function Index() {
   const [category, setCategory] = useState('All');
   const [location, setLocation] = useState('All locations');
   const [modal, setModal] = useState<Modal>(null);
+  const navigate = useNavigate();
   const [joinOpen, setJoinOpen] = useState(false);
   const [dirTab, setDirTab] = useState<DirectoryTab | null>(null);
   const openDir = (t: DirectoryTab) => { setMenuOpen(false); setDirTab(t); };
@@ -159,7 +170,7 @@ function Index() {
 
       {/* Find AI Work */}
       <section id="find" className="band-silver scroll-mt-20 relative z-10 -mt-6">
-        <div className="section-shell border-b border-border py-10">
+        <div className="section-shell border-b border-border py-7">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div><h2 className="display-heading text-2xl sm:text-3xl">Find AI Work</h2><p className="mt-1 text-muted-foreground">Search roles by skill, title, category or platform.</p></div>
             <span className="text-sm text-muted-foreground"><strong className="text-foreground">{filtered.length}</strong> matching opportunities</span>
@@ -175,7 +186,7 @@ function Index() {
       </section>
 
       {/* Featured */}
-      <section id="featured" className="band-gold section-space scroll-mt-20">
+      <section id="featured" className="section-tight band-gold  scroll-mt-20">
         <div className="section-shell">
           <Heading label="Opportunities" title="Featured Opportunities" text={`${filtered.length} role${filtered.length === 1 ? '' : 's'} match your search.`} action={(category !== 'All' || query || location !== 'All locations') ? <Button variant="outline" className="rounded-full" onClick={() => { setQuery(''); setCategory('All'); setLocation('All locations'); }}>Clear filters</Button> : undefined} />
           {filtered.length === 0 ? <p className="rounded-2xl border border-dashed border-border bg-card p-10 text-center text-muted-foreground">No roles match — try another word or clear the filters.</p> :
@@ -193,26 +204,26 @@ function Index() {
       </section>
 
       {/* Learning */}
-      <section id="learning" className="section-space scroll-mt-20 band-stone">
+      <section id="learning" className="section-hero-space scroll-mt-20 band-stone">
         <div className="section-shell">
           <div className="mb-8 max-w-xl">
             <p className="section-label mb-2 flex items-center gap-2 text-muted-foreground"><span className="h-px w-6 bg-coral" />AI Learning</p>
             <h2 className="display-heading text-xl text-foreground sm:text-2xl">AI Education, Tips & Research</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Free guides to read now. Tap a circle to open the full guide.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Free tips to read now. Tap a topic to jump to it.</p>
           </div>
           <div className="learning-row">
-            {lessons.slice(0, 3).map((l, i) => <Button variant="outline" key={l.title} onClick={() => setModal({ title: l.title, text: l.text, detail: <><InformationSections sections={lessonSections[i] ?? []} /><Button className="flex-pill" onClick={() => { setModal(null); setJoinOpen(true); }}>Join for more expert tips <ArrowRight /></Button></> })} className="circle-tile lift tile-blend">
-              <span className="font-display text-2xl font-extrabold text-coral">0{i + 1}</span>
-              <span className="hide-sm text-xs font-semibold text-coral">{['Education', 'Tips', 'Research'][i]}</span><h3 className="font-display font-bold">{l.title}</h3>
-              <span className="text-xs font-semibold underline">Read guide</span>
+            {learnTopics.map(t => <Button variant="outline" key={t} onClick={() => document.getElementById(`learn-${t}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })} className="circle-tile lift tile-blend">
+              <h3 className="font-display text-lg font-bold">{t}</h3>
             </Button>)}
           </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {lessons.slice(0, 3).map((l, i) => <article key={l.title} className="rounded-2xl border border-border bg-card p-5">
-              <p className="text-xs font-semibold text-coral">0{i + 1} · {['Education', 'Tips', 'Research'][i]}</p>
-              <h3 className="mt-1 font-display font-bold">{l.title}</h3>
-              <div className="mt-3 space-y-3">{(lessonSections[i] ?? []).map(s => <div key={s.heading}><p className="text-sm font-semibold">{s.heading}</p><p className="text-sm leading-relaxed text-muted-foreground">{s.text}</p></div>)}</div>
-            </article>)}
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {learnTopics.map(t => <div key={t} id={`learn-${t}`} className="grid gap-4">
+              {learnBoxes.filter(b => b.topic === t).map(b => <article key={b.title} className="aspect-square rounded-2xl border border-border bg-card p-5 shadow-sm flex flex-col">
+                <p className="text-xs font-semibold uppercase tracking-wide text-coral">{b.topic}</p>
+                <h3 className="mt-2 font-display font-bold">{b.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.text}</p>
+              </article>)}
+            </div>)}
           </div>
           <div className="mt-10 rounded-3xl bg-ink p-8 text-center text-on-dark">
             <p className="section-label text-primary">Members get more</p>
@@ -224,7 +235,7 @@ function Index() {
       </section>
 
       {/* Platforms */}
-      <section id="platforms" className="band-coral section-space scroll-mt-20">
+      <section id="platforms" className="section-tight band-coral  scroll-mt-20">
         <div className="section-shell">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <Heading label="Where the work is" title="AI Featured Platforms" text="5 trending platforms for AI training work." />
@@ -242,7 +253,7 @@ function Index() {
       </section>
 
       {/* Updates */}
-      <section id="updates" className="band-bright section-space scroll-mt-20">
+      <section id="updates" className="section-tight band-bright  scroll-mt-20">
         <div className="section-shell">
           <Heading label="Stay informed" title="AI Updates" />
           <LeadInsights />
@@ -280,14 +291,14 @@ function Index() {
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-on-dark-muted">Connecting human potential with the possibilities of AI.</p>
             </div>
             {[
-              { h: 'Discover', items: [{ t: 'AI Work', id: 'find' }, { t: 'AI Platforms', id: 'platforms' }, { t: 'AI Work Categories', id: 'categories' }] },
+              { h: 'Discover', items: [{ t: 'AI Work', id: 'find' }, { t: 'AI Platforms', id: 'platforms' }, { t: 'All platforms', id: 'all-platforms' }] },
               { h: 'Grow', items: [{ t: 'Learning', id: 'learning' }, { t: 'AI Work Updates', id: 'updates' }, { t: 'Join the community', id: 'join' }] },
-              { h: 'AI FLEX Connect', items: [{ t: 'About us', id: 'about' }, { t: 'Register', id: 'join' }] },
+              { h: 'AI FLEX Connect', items: [{ t: 'About us', id: 'about' }, { t: 'Register', id: 'join' }, { t: 'Privacy', id: 'privacy' }, { t: 'Terms', id: 'terms' }] },
             ].map(col => (
               <div key={col.h}>
                 <p className="section-label mb-4 text-on-dark-muted">{col.h}</p>
                 <ul className="space-y-2.5 text-sm">
-                  {col.items.map(i => <li key={i.t}><Button variant="ghost" onClick={() => i.id === 'about' ? showInformation('About us') : i.t === 'Register' || i.t === 'Join the community' ? showInformation(i.t === 'Register' ? 'Register' : 'Join AI FLEX Connect') : go(i.id)} className="h-auto justify-start p-0 text-on-dark-muted transition-colors hover:bg-transparent hover:text-primary">{i.t}</Button></li>)}
+                  {col.items.map(i => <li key={i.t}><Button variant="ghost" onClick={() => ['about', 'privacy', 'terms'].includes(i.id) ? navigate({ to: `/${i.id}` as '/about' }) : i.id === 'all-platforms' ? navigate({ to: '/platforms' }) : i.t === 'Register' || i.t === 'Join the community' ? showInformation(i.t === 'Register' ? 'Register' : 'Join AI FLEX Connect') : go(i.id)} className="h-auto justify-start p-0 text-on-dark-muted transition-colors hover:bg-transparent hover:text-primary">{i.t}</Button></li>)}
                 </ul>
               </div>
             ))}

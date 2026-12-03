@@ -227,3 +227,12 @@
 .flex-pill { border-radius: 9999px; background: var(--ink); color: var(--on-dark); border: 1px solid color-mix(in oklch, var(--on-dark) 30%, transparent); }
 .flex-pill:hover { background: color-mix(in oklch, var(--ink) 85%, var(--on-dark)); color: var(--on-dark); }
 .flex-wordmark { font-family: 'Montserrat', sans-serif; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; }
+
+/* Section hierarchy: AI Learning is the largest band; others are tighter */
+.section-tight { padding-block: 52px; }
+.section-hero-space { padding-block: 120px; }
+.section-tight .display-heading { font-size: 1.6rem; }
+.circle-carousel .circle-tile { width: 160px; min-width: 160px; max-width: 160px; height: 160px; min-height: 160px; max-height: 160px; }
+.learning-row .circle-tile { width: 200px; min-width: 200px; max-width: 200px; height: 200px; min-height: 200px; max-height: 200px; }
+@media (max-width: 767px) { .section-tight { padding-block: 40px; } .section-hero-space { padding-block: 72px; } }
+@media (max-width: 640px) { .learning-row .circle-tile { width: 100px; min-width: 100px; max-width: 100px; height: 100px; min-height: 100px; max-height: 100px; } }
