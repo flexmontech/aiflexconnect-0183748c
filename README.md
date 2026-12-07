@@ -1,9 +1,12 @@
+@Flexmon Intellectual Property © FLEXMON LLC. **www.info@flexmon.tech.**  
+All rights reserved. Intellectual proprietary work, do not copy without prior written permission or signed contract.
+
+---
+
 # AIFlexConnect
 
 **Portfolio division:** AI & Automation
 
-@Flexmon Intellectual Property © FLEXMON LLC. All rights reserved.
-Proprietary work. Do not copy without prior written permission or signed contract.
 AI FLEX CONNECT — PHASE 1A
 
 Build the homepage UI for AI FLEX Connect.
