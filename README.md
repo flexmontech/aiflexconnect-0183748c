@@ -1,44 +1,36 @@
-@Flexmon Intellectual Property © FLEXMON LLC. **www.info@flexmon.tech.**  
-All rights reserved. Intellectual proprietary work, do not copy without prior written permission or signed contract.
+@Flexmon Intellectual Property © FLEXMON LLC. All rights reserved. Proprietary work. Do not copy without prior written permission or signed contract.
 
----
-
-# AIFlexConnect
+# AI FlexConnect
 
 **Portfolio division:** AI & Automation
 
-AI FLEX CONNECT — PHASE 1A
+AI FlexConnect is a web application concept for discovering AI training work, training opportunities, AI platforms and learning resources in one place.
 
-Build the homepage UI for AI FLEX Connect.
+## Core experience
 
-AI FLEX Connect is a professional website for discovering AI training work, AI training opportunities, AI platforms, learning resources and AI-work updates.
+- AI work discovery and opportunity categories.
+- AI trainer, evaluator and research pathways.
+- AI platform and training-resource discovery.
+- Learning cards and AI-work updates.
+- Responsive homepage and navigation.
 
-Homepage
-Build these sections in this order:
-Hero
-AI Work Discovery
-AI Work Categories
-AI Trainer
-AI Evaluator
-AI Research
-AI Platforms
-Small preview of AI training platforms
-Short AI training/learning cards
-AI Work Updates
-Recent AI-work update cards
+## Project scope
 
-Design goal
+The public version currently showcases the front-end experience with sample content. Do not interpret displayed opportunities or sample information as verified live listings unless the source is independently confirmed.
 
-Prioritize:
-professional layout + strong colors + typography + spacing + cards + navigation + responsive design.
-Build only this homepage/UI in this phase. Do not overbuild.
-**Live app**: https://aiflexconnect.lovable.app
-## Build with Lovable
-## Development
+## Technology
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+React, TypeScript and Vite.
+
+## Run locally
+
+```bash
+npm install
 npm run dev
 ```
+
+## Project status
+
+**Front-end MVP / demonstration.**
+
+**Live application:** https://aiflexconnect.lovable.app
